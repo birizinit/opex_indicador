@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Indicador Pro</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-section">
+          <div class="header-logo">
+            <img src="https://lovely-heliotrope-90c026.netlify.app/logo-vision.png" alt="Logo" class="logo-img">
+          </div>
+          <!-- Badge de Perfil do Investidor -->
+          <button id="profileBadgeBtn" class="profile-badge-btn" title="Clique para trocar de perfil">
+            <span id="profileBadge">⚖️ Moderado</span>
+          </button>
+        </div>
+        <button class="toggle-btn" id="toggleSidebar">
+          <span id="toggleIcon">←</span>
+        </button>
+      </div>
+
+      <div class="sidebar-content">
+        <!-- Signal Generator -->
+        <section class="section">
+          <h2>Analise Grafica</h2>
+          <button id="generateBtn" class="primary-btn">
+            <span id="generateIcon"></span>
+            <span id="generateText">Analisar Graficos</span>
+          </button>
+        </section>
+
+        <!-- Quick Stats -->
+        <section class="section">
+          <h3>Estatísticas Rápidas</h3>
+          
+          <div class="stats-grid">
+            <div class="stat-item">
+              <p class="label">📊 Análises Hoje</p>
+              <p id="analysesToday" class="stat-value">0</p>
+            </div>
+            <div class="stat-item">
+              <p class="label">⭐ Taxa Sucesso</p>
+              <p id="successRate" class="stat-value">0%</p>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <p class="label">🎯 Última Análise</p>
+            <p id="lastAnalysisTime" class="value">-</p>
+          </div>
+        </section>
+
+        <!-- Market Overview -->
+        <section class="section">
+          <h3>Mercado em Tempo Real</h3>
+          
+          <div id="marketOverview" class="market-list">
+            <!-- Skeleton loading placeholder -->
+            <div class="market-item skeleton">
+              <div class="market-info">
+                <span class="skeleton-text" style="width: 100px; height: 14px; display: block; margin-bottom: 4px;"></span>
+                <span class="skeleton-text" style="width: 60px; height: 12px; display: block;"></span>
+              </div>
+              <div class="skeleton-text" style="width: 80px; height: 18px;"></div>
+            </div>
+            <div class="market-item skeleton">
+              <div class="market-info">
+                <span class="skeleton-text" style="width: 100px; height: 14px; display: block; margin-bottom: 4px;"></span>
+                <span class="skeleton-text" style="width: 60px; height: 12px; display: block;"></span>
+              </div>
+              <div class="skeleton-text" style="width: 80px; height: 18px;"></div>
+            </div>
+            <div class="market-item skeleton">
+              <div class="market-info">
+                <span class="skeleton-text" style="width: 100px; height: 14px; display: block; margin-bottom: 4px;"></span>
+                <span class="skeleton-text" style="width: 60px; height: 12px; display: block;"></span>
+              </div>
+              <div class="skeleton-text" style="width: 80px; height: 18px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bank Management -->
+        <section class="section">
+          <h3>Gestão de Banca</h3>
+          <label>Banca (US$)
+            <input id="bankroll" type="number" value="1000" min="1" />
+          </label>
+
+          <div class="two-col">
+            <label>Total Ops
+              <input id="totalOps" type="number" value="6" min="1" />
+            </label>
+            <label>Acertos
+              <input id="expectedWins" type="number" value="4" min="0" />
+            </label>
+          </div>
+
+          <label>Payout
+            <input id="payout" type="number" step="0.1" value="1.9" min="1" />
+          </label>
+
+          <label>Modo de Stake
+            <select id="stakeMode">
+              <option value="percent">% da Banca</option>
+              <option value="fixed">Valor Fixo (US$)</option>
+            </select>
+          </label>
+
+          <label id="stakeValueLabel"><span id="stakeValueText">Percentual (%)</span>
+            <input id="stakeValue" type="number" step="0.1" value="1" min="0.1" />
+          </label>
+
+          <button id="saveSettingsBtn" class="outline-btn">
+            Salvar Configurações
+          </button>
+        </section>
+
+        <!-- Projection -->
+        <section class="section">
+          <h3>Projeção de Resultados</h3>
+
+          <div class="info-box">
+            <p class="label">Saldo Atual</p>
+            <p id="bankrollDisplay" class="value">US$ 1.000,00</p>
+          </div>
+
+          <div id="projectedBox" class="info-box projected">
+            <p class="label">Saldo Projetado</p>
+            <p id="projectedBalance" class="value">US$ 0,00</p>
+            <p id="projectedReturn" class="sublabel">0%</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-item">
+              <p class="label">Losses Permitidos</p>
+              <p id="allowedLosses" class="stat-value">0</p>
+            </div>
+            <div class="stat-item">
+              <p class="label">Taxa de Acerto</p>
+              <p id="winRate" class="stat-value">0%</p>
+            </div>
+          </div>
+
+          <div id="realProfitBox" class="info-box hidden">
+            <p class="label">Lucro Real Atual</p>
+            <p id="realProfit" class="value">US$ 0,00</p>
+          </div>
+        </section>
+
+        <!-- Operations Checklist -->
+        <section class="section">
+          <div class="section-header">
+            <h3>Checklist de Operações</h3>
+            <button id="resetBtn" class="outline-btn-small">Resetar</button>
+          </div>
+
+          <div id="operations" class="ops-list"></div>
+
+          <div class="ops-footer">
+            <div class="ops-stat">
+              <p class="label">Wins</p>
+              <p id="winsCount" class="stat-value">0</p>
+            </div>
+            <div class="ops-stat">
+              <p class="label">Losses</p>
+              <p id="lossesCount" class="stat-value">0</p>
+            </div>
+            <div class="ops-stat">
+              <p class="label">Pendentes</p>
+              <p id="pendingCount" class="stat-value">0</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Admin Panel and Logout Buttons -->
+        <section class="section">
+          <button id="glossaryBtn" class="outline-btn">
+            📚 Glossário de Indicadores
+          </button>
+          <button id="faqBtn" class="outline-btn" style="margin-top: 8px;">
+            ❓ Perguntas Frequentes
+          </button>
+          <button id="adminPanelBtn" class="outline-btn" onclick="window.location.href='admin.html'" style="margin-top: 8px; display: none;">
+            ⚙️ Painel Administrativo
+          </button>
+          <button id="logoutBtn" class="outline-btn" style="margin-top: 8px;">
+            🚪 Sair
+          </button>
+        </section>
+
+        <!-- Signal Modal - Dentro da sidebar -->
+        <div id="signalModal" class="modal hidden">
+          <div class="modal-card">
+            <button id="closeModal" class="close-btn">✕</button>
+            <h3>Análise Identificada!</h3>
+            <p class="modal-subtitle">Oportunidade de entrada detectada</p>
+
+            <div class="signal-info">
+              <div>
+                <p class="label">Par</p>
+                <p id="signalAsset" class="value">BTC/USDT</p>
+              </div>
+              <div class="text-right">
+                <p class="label">Confiança</p>
+                <p id="signalConfidence" class="value">⭐⭐⭐⭐⭐</p>
+              </div>
+            </div>
+
+            <div class="signal-type-container">
+              <span id="signalType" class="signal-badge comprar">Comprar</span>
+              <p id="signalTimestamp" class="timestamp"></p>
+            </div>
+
+            <div class="confluence-info">
+              <span class="label">Confluências:</span>
+              <span id="confluenceCount" class="value">5/7</span>
+            </div>
+
+            <h4>Análises Realizadas</h4>
+            <div id="signalAnalyses" class="analyses"></div>
+
+            <div class="warning-box">
+              <strong>Atenção:</strong> Esta análise é baseada em dados técnicos reais do mercado e não garante lucro. Opere com responsabilidade.
+            </div>
+
+            <button id="ackBtn" class="primary-btn">Entendi, vamos operar!</button>
+          </div>
+        </div>
+
+        <!-- No Signal Modal - Dentro da sidebar -->
+        <div id="noSignalModal" class="modal hidden">
+          <div class="modal-card">
+            <button id="closeNoSignalModal" class="close-btn">✕</button>
+            <h3>Nenhuma Análise Segura</h3>
+            <p class="modal-subtitle">Aguarde melhores condições de mercado</p>
+
+            <div class="confluence-info">
+              <span class="label">Confluências detectadas:</span>
+              <span id="noSignalConfluences" class="value">2/7</span>
+            </div>
+
+            <h4>Análises Realizadas</h4>
+            <div id="noSignalAnalyses" class="analyses"></div>
+
+            <button id="ackNoSignalBtn" class="primary-btn">Entendi</button>
+          </div>
+        </div>
+
+        <!-- Loading Overlay - Dentro da sidebar -->
+        <div id="loadingOverlay" class="overlay hidden">
+          <div class="overlay-card">
+            <div class="spinner"></div>
+            <h3>Processando Análise</h3>
+            <p id="loadingMessage">Analisando gráficos...</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area with iframe -->
+    <main class="main-content">
+      <iframe 
+        id="tradingIframe"
+        src="about:blank" 
+        class="trading-iframe"
+        title="Trading Platform"
+        frameborder="0"
+        allowfullscreen
+      ></iframe>
+    </main>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="modal hidden">
+    <div class="modal-card confirm-card">
+      <h3>Confirmação</h3>
+      <p id="confirmMessage" class="modal-subtitle"></p>
+      <div class="modal-actions">
+        <button id="confirmNo" class="outline-btn">Cancelar</button>
+        <button id="confirmYes" class="primary-btn">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Glossário de Indicadores -->
+  <section id="glossarySection" class="section glossary-section" style="display: none;">
+    <div class="glossary-container">
+      <h2>📚 Glossário de Indicadores</h2>
+      <p class="section-description">Entenda os indicadores técnicos utilizados nas análises</p>
+      
+      <div class="glossary-grid">
+        <div class="glossary-item">
+          <div class="glossary-header">
+            <span class="glossary-icon">📈</span>
+            <h3>RSI (Índice de Força Relativa)</h3>
+          </div>
+          <p class="glossary-description">
+            Mede a velocidade e magnitude das mudanças de preço. Valores acima de 70 indicam sobrecompra, 
+            abaixo de 30 indicam sobrevenda. Ajuda a identificar reversões de tendência.
+          </p>
+          <div class="glossary-usage">
+            <strong>Como usar:</strong> Quando RSI < 30 e começar a subir, pode ser momento de compra. 
+            Quando RSI > 70 e começar a cair, pode ser momento de venda.
+          </div>
+        </div>
+
+        <div class="glossary-item">
+          <div class="glossary-header">
+            <span class="glossary-icon">📊</span>
+            <h3>MACD (Convergência/Divergência de Médias Móveis)</h3>
+          </div>
+          <p class="glossary-description">
+            Mostra a relação entre duas médias móveis de preço. Identifica mudanças na força, direção, 
+            momento e duração de uma tendência.
+          </p>
+          <div class="glossary-usage">
+            <strong>Como usar:</strong> Quando a linha MACD cruza acima da linha de sinal, é bullish (compra). 
+            Quando cruza abaixo, é bearish (venda).
+          </div>
+        </div>
+
+        <div class="glossary-item">
+          <div class="glossary-header">
+            <span class="glossary-icon">〰️</span>
+            <h3>Bandas de Bollinger</h3>
+          </div>
+          <p class="glossary-description">
+            Conjunto de linhas que medem a volatilidade do mercado. A banda superior e inferior se expandem 
+            quando há volatilidade e se contraem em períodos calmos.
+          </p>
+          <div class="glossary-usage">
+            <strong>Como usar:</strong> Preço tocando a banda inferior pode indicar compra. 
+            Preço tocando a banda superior pode indicar venda.
+          </div>
+        </div>
+
+        <div class="glossary-item">
+          <div class="glossary-header">
+            <span class="glossary-icon">📉</span>
+            <h3>EMA (Média Móvel Exponencial)</h3>
+          </div>
+          <p class="glossary-description">
+            Dá mais peso aos preços recentes. É mais sensível a novas informações do que a média móvel simples.
+          </p>
+          <div class="glossary-usage">
+            <strong>Como usar:</strong> Quando preço está acima da EMA, tendência de alta. 
+            Quando abaixo, tendência de baixa. Cruzamento de EMAs indica mudança de tendência.
+          </div>
+        </div>
+
+        <div class="glossary-item">
+          <div class="glossary-header">
+            <span class="glossary-icon">🔢</span>
+            <h3>Retração de Fibonacci</h3>
+          </div>
+          <p class="glossary-description">
+            Níveis horizontais que indicam onde suporte e resistência são prováveis. 
+            Baseados na sequência de Fibonacci (23.6%, 38.2%, 50%, 61.8%, 100%).
+          </p>
+          <div class="glossary-usage">
+            <strong>Como usar:</strong> Níveis de Fibonacci funcionam como pontos de suporte/resistência. 
+            Bons pontos para entrar ou sair de operações.
+          </div>
+        </div>
+
+        <div class="glossary-item">
+          <div class="glossary-header">
+            <span class="glossary-icon">📦</span>
+            <h3>Volume</h3>
+          </div>
+          <p class="glossary-description">
+            Quantidade de ativos negociados em um período. Alto volume confirma tendências, 
+            baixo volume pode indicar reversão.
+          </p>
+          <div class="glossary-usage">
+            <strong>Como usar:</strong> Aumento de volume em subida = tendência forte. 
+            Aumento de volume em queda = pressão vendedora forte.
+          </div>
+        </div>
+
+        <div class="glossary-item">
+          <div class="glossary-header">
+            <span class="glossary-icon">🎯</span>
+            <h3>Suporte e Resistência</h3>
+          </div>
+          <p class="glossary-description">
+            Níveis de preço onde o ativo historicamente tem dificuldade de cair (suporte) ou subir (resistência).
+          </p>
+          <div class="glossary-usage">
+            <strong>Como usar:</strong> Comprar próximo ao suporte, vender próximo à resistência. 
+            Rompimento de resistência indica continuação de alta.
+          </div>
+        </div>
+
+        <div class="glossary-item">
+          <div class="glossary-header">
+            <span class="glossary-icon">🌊</span>
+            <h3>Estocástico</h3>
+          </div>
+          <p class="glossary-description">
+            Compara o preço de fechamento atual com a faixa de preços em um período. 
+            Valores de 0 a 100, sendo acima de 80 sobrecompra e abaixo de 20 sobrevenda.
+          </p>
+          <div class="glossary-usage">
+            <strong>Como usar:</strong> Quando sai da zona de sobrevenda (< 20) subindo, pode ser compra. 
+            Quando sai da zona de sobrecompra (> 80) caindo, pode ser venda.
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-close-glossary" onclick="document.getElementById('glossarySection').style.display='none'">
+        ← Fechar Glossário
+      </button>
+    </div>
+  </section>
+
+  <!-- FAQ (Perguntas Frequentes) -->
+  <section id="faqSection" class="section faq-section" style="display: none;">
+    <div class="faq-container">
+      <h2>❓ Perguntas Frequentes (FAQ)</h2>
+      <p class="section-description">Tire suas dúvidas sobre o sistema de análise</p>
+      
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+            <span>O que são confluências?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Confluências são quando múltiplos indicadores técnicos apontam para a mesma direção (compra ou venda). 
+              Por exemplo, se RSI, MACD e Bollinger Bands todos indicam compra ao mesmo tempo, temos uma confluência alta.
+              Quanto mais confluências, maior a confiabilidade do sinal.
+            </p>
+            <p><strong>Recomendação:</strong> Use no mínimo 3-4 confluências para operar com segurança.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+            <span>Qual a taxa de acerto do sistema?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              A taxa de acerto varia conforme o número de confluências configurado:
+            </p>
+            <ul>
+              <li><strong>3 confluências:</strong> 70-75% de acerto</li>
+              <li><strong>4 confluências:</strong> 78-82% de acerto</li>
+              <li><strong>5+ confluências:</strong> 85-90% de acerto</li>
+            </ul>
+            <p><strong>Importante:</strong> Nenhum sistema garante 100% de acerto. Sempre opere com gestão de risco.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+            <span>Como funciona a gestão de banca?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              A gestão de banca é fundamental para o sucesso no trading. Recomendamos:
+            </p>
+            <ul>
+              <li><strong>Conservador:</strong> Arriscar 1-2% da banca por operação</li>
+              <li><strong>Moderado:</strong> Arriscar 3-5% da banca por operação</li>
+              <li><strong>Agressivo:</strong> Arriscar 6-10% da banca por operação (não recomendado para iniciantes)</li>
+            </ul>
+            <p><strong>Dica:</strong> Nunca opere mais de 10% da sua banca total em uma única operação.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+            <span>Quando devo operar? Melhor horário?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Os melhores horários para operar criptomoedas são:
+            </p>
+            <ul>
+              <li><strong>08h - 12h:</strong> Abertura dos mercados asiáticos e europeus (boa volatilidade)</li>
+              <li><strong>14h - 18h:</strong> Abertura do mercado americano (alta liquidez)</li>
+              <li><strong>Evitar:</strong> Madrugada (baixa volatilidade, spreads maiores)</li>
+            </ul>
+            <p><strong>Importante:</strong> Sempre aguarde sinais com confluências altas, independente do horário.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+            <span>O sistema garante lucro?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              <strong>NÃO.</strong> Nenhum sistema de análise técnica garante lucro. O mercado é volátil e imprevisível.
+            </p>
+            <p>
+              O que fazemos é fornecer análises baseadas em indicadores técnicos comprovados, aumentando suas chances 
+              de sucesso. Mas você é responsável por suas decisões de investimento.
+            </p>
+            <p><strong>Recomendação:</strong> Sempre opere com dinheiro que você pode perder e use stop loss.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+            <span>Posso usar o sistema em qualquer corretora?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Sim! As análises são baseadas em dados do TradingView/Binance, que são universais. 
+              Você pode operar os sinais em qualquer corretora ou exchange que ofereça os ativos analisados.
+            </p>
+            <p><strong>Corretoras populares:</strong> Binance, Bybit, OKX, Pocket Option, IQ Option, Quotex, etc.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+            <span>Como adicionar mais ativos para análise?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Se você é administrador do cliente:
+            </p>
+            <ol>
+              <li>Acesse o <strong>Painel Administrativo</strong></li>
+              <li>Vá em <strong>"Ativos"</strong></li>
+              <li>Digite o símbolo do ativo (ex: ETHUSDT) e clique em <strong>"Adicionar"</strong></li>
+            </ol>
+            <p><strong>Nota:</strong> Use símbolos da Binance (ex: BTCUSDT, ETHUSDT, BNBUSDT).</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+            <span>O que fazer se não aparecer nenhum sinal?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Se não aparecer sinal, significa que o mercado não está oferecendo oportunidades com confluências suficientes. 
+              Isso é <strong>normal e saudável</strong>! 
+            </p>
+            <p><strong>O que fazer:</strong></p>
+            <ul>
+              <li>Aguarde de 15-30 minutos e tente novamente</li>
+              <li>Não force operações sem confluências adequadas</li>
+              <li>Paciência é fundamental no trading</li>
+            </ul>
+            <p><strong>Lembre-se:</strong> É melhor não operar do que operar mal.</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-close-faq" onclick="document.getElementById('faqSection').style.display='none'">
+        ← Fechar FAQ
+      </button>
+    </div>
+  </section>
+
+  <script src="api-client.js"></script>
+  <script src="client-customization.js"></script>
+  <script src="button-style-loader.js"></script>
+  <script src="technical-indicators.js"></script>
+  <script src="binance-api.js"></script>
+  <script src="dynamic-assets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

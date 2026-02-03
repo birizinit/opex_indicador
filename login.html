@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indicador Pro</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo">
+                <img src="LOGO.png" alt="Logo" style="max-width: 120px; height: auto;">
+            </div>
+            <h1>Meu Indicador Pro</h1>
+            <p class="subtitle">Faça login para continuar</p>
+            
+            <div class="login-tabs">
+                <button class="tab-btn active" data-tab="superAdmin">Super Admin</button>
+                <button class="tab-btn" data-tab="client">Expert</button>
+                <button class="tab-btn" data-tab="endUser">Usuario</button>
+            </div>
+            
+            <form id="superAdminLoginForm" class="login-form active">
+                <div class="input-group">
+                    <label for="superadmin-email">Email</label>
+                    <input type="email" id="superadmin-email" placeholder="admin@whitelabel.com" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="superadmin-password">Senha</label>
+                    <input type="password" id="superadmin-password" placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="btn-login">Entrar como Super Admin</button>
+                <p class="form-note">Acesso ao painel de gerenciamento do sistema</p>
+            </form>
+            
+            <form id="clientLoginForm" class="login-form">
+                <div class="input-group">
+                    <label for="client-email">Email</label>
+                    <input type="email" id="client-email" placeholder="cliente@exemplo.com" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="client-password">Senha</label>
+                    <input type="password" id="client-password" placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="btn-login">Entrar como Cliente</button>
+                <p class="form-note">Acesso ao painel de gestão de tokens</p>
+            </form>
+            
+            <form id="endUserLoginForm" class="login-form">
+                <div class="input-group">
+                    <label for="token">Token de Acesso</label>
+                    <input type="text" id="token" placeholder="tok_xxxxxxxxxxxxxxxxx" required>
+                </div>
+                
+                <button type="submit" class="btn-login">Entrar com Token</button>
+                <p class="form-note">Token fornecido pelo seu cliente</p>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Added API client script -->
+    <script src="api-client.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>

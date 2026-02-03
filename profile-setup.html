@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escolha Seu Perfil - Trading Signals</title>
+    <link rel="stylesheet" href="shared/login-styles.css">
+    <link rel="stylesheet" href="profile-setup.css">
+</head>
+<body>
+    <div class="setup-container">
+        <div class="setup-header">
+            <h1>Escolha Seu Perfil de Análise</h1>
+            <p class="subtitle">Personalize como os sinais serão gerados para você</p>
+        </div>
+
+        <div class="profiles-grid">
+            <!-- CONSERVADOR -->
+            <div class="profile-card" data-profile="conservador">
+                <div class="profile-icon">
+                    <img src="https://indicadorpror.netlify.app/img/conservador.png" alt="Conservador" class="profile-icon-img">
+                </div>
+                <h2>Conservador</h2>
+                <div class="profile-badge recommended-no">Alta Segurança</div>
+                
+                <ul class="profile-features">
+                    <li><span class="icon">⏱️</span> Análises mais demoradas</li>
+                    <li><span class="icon">🔍</span> Exige <strong>5+ confluências</strong></li>
+                    <li><span class="icon">🎯</span> Maior rigor na seleção</li>
+                    <li><span class="icon">⚠️</span> Pode demorar mais para encontrar oportunidades</li>
+                </ul>
+
+                <div class="profile-best-for">
+                    <strong>✅ Ideal para:</strong>
+                    <p>Traders que priorizam segurança e não têm pressa para encontrar sinais</p>
+                </div>
+
+                <button class="btn-select" onclick="selectProfile('conservador')">
+                    Selecionar Conservador
+                </button>
+            </div>
+
+            <!-- MODERADO -->
+            <div class="profile-card profile-recommended" data-profile="moderado">
+                <div class="profile-icon">
+                    <img src="https://indicadorpror.netlify.app/img/moderado.png" alt="Moderado" class="profile-icon-img">
+                </div>
+                <h2>Moderado</h2>
+                <div class="profile-badge recommended-yes">⭐ Recomendado</div>
+                
+                <ul class="profile-features">
+                    <li><span class="icon">⏱️</span> Velocidade equilibrada</li>
+                    <li><span class="icon">🔍</span> Exige <strong>3+ confluências</strong></li>
+                    <li><span class="icon">🎯</span> Balanço entre velocidade e qualidade</li>
+                    <li><span class="icon">✅</span> Melhor custo-benefício</li>
+                </ul>
+
+                <div class="profile-best-for">
+                    <strong>✅ Ideal para:</strong>
+                    <p>A maioria dos traders. Oferece bom equilíbrio entre rapidez e confiabilidade</p>
+                </div>
+
+                <button class="btn-select btn-recommended" onclick="selectProfile('moderado')">
+                    Selecionar Moderado
+                </button>
+            </div>
+
+            <!-- ARROJADO -->
+            <div class="profile-card" data-profile="agressivo">
+                <div class="profile-icon">
+                    <img src="https://indicadorpror.netlify.app/img/arrojado.png" alt="Arrojado" class="profile-icon-img">
+                </div>
+                <h2>Arrojado</h2>
+                <div class="profile-badge recommended-no">Alta Velocidade</div>
+                
+                <ul class="profile-features">
+                    <li><span class="icon">⏱️</span> Análises mais rápidas</li>
+                    <li><span class="icon">🔍</span> Exige <strong>2+ confluências</strong></li>
+                    <li><span class="icon">🎯</span> Mais sinais gerados</li>
+                    <li><span class="icon">⚠️</span> Menos filtros, mais oportunidades</li>
+                </ul>
+
+                <div class="profile-best-for">
+                    <strong>✅ Ideal para:</strong>
+                    <p>Traders experientes que buscam volume de operações e velocidade</p>
+                </div>
+
+                <button class="btn-select" onclick="selectProfile('agressivo')">
+                    Selecionar Arrojado
+                </button>
+            </div>
+        </div>
+
+        <div class="setup-footer">
+            <p class="info-text">
+                💡 <strong>Você pode mudar seu perfil a qualquer momento</strong> nas configurações do dashboard
+            </p>
+            <button class="btn-skip" onclick="skipSetup()">
+                Pular e usar Moderado (padrão)
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <script src="profile-setup.js"></script>
+</body>
+</html>

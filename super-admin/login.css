@@ -1,0 +1,11 @@
+/* Estilos específicos para página de login de super admin */
+
+/* Indicador visual de super admin */
+.login-card::before {
+    content: "⚡";
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 24px;
+    opacity: 0.7;
+}

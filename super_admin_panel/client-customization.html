@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin - Personalização do Cliente</title>
+    <link rel="stylesheet" href="/super_admin_panel/admin.css">
+    <style>
+        .customization-section {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .customization-section h3 {
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            color: #6366f1;
+            font-size: 1.25rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #cbd5e1;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="color"],
+        .form-group textarea {
+            padding: 0.75rem;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #0f172a;
+            color: #f8fafc;
+            font-size: 0.95rem;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            font-family: monospace;
+        }
+
+        .form-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .color-input-wrapper {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .color-preview {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            border: 2px solid #334155;
+        }
+
+        .logo-upload-area {
+            border: 2px dashed #334155;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .logo-upload-area:hover {
+            border-color: #6366f1;
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .logo-upload-area.dragover {
+            border-color: #8b5cf6;
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .logo-preview {
+            max-width: 200px;
+            max-height: 100px;
+            margin: 1rem auto;
+            display: block;
+        }
+
+        .analysis-labels-editor {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .analysis-label-item {
+            display: grid;
+            grid-template-columns: 150px 1fr auto;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            padding: 0.75rem;
+            background: #1e293b;
+            border-radius: 6px;
+        }
+
+        .analysis-label-item span {
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        .analysis-label-item input {
+            padding: 0.5rem;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        .btn-reset {
+            background: #64748b;
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .btn-reset:hover {
+            background: #475569;
+        }
+
+        .actions-bar {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        .info-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #a5b4fc;
+            margin-left: 0.5rem;
+        }
+
+        .help-text {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>🎯 White Label Admin</h2>
+            </div>
+            <nav>
+                <a href="/super_admin_panel/dashboard.html">📊 Dashboard</a>
+                <a href="/super_admin_panel/clients.html">👥 Clientes</a>
+                <a href="/super_admin_panel/tokens.html">🔑 Tokens</a>
+                <a href="/super_admin_panel/analytics.html">📈 Analytics</a>
+                <a href="#" onclick="logout()">🚪 Sair</a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header>
+                <div>
+                    <button onclick="history.back()" style="background: none; border: none; color: #6366f1; cursor: pointer; font-size: 1.5rem;">← Voltar</button>
+                    <h1>🎨 Personalização do Cliente</h1>
+                    <p id="clientNameDisplay" style="color: #94a3b8; margin-top: 0.5rem;">Carregando...</p>
+                </div>
+            </header>
+
+            <!-- Logo e Branding -->
+            <div class="customization-section">
+                <h3>🖼️ Logo e Branding</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Logo Personalizada</label>
+                        <div class="logo-upload-area" id="logoUploadArea">
+                            <input type="file" id="logoInput" accept="image/png,image/jpeg,image/jpg,image/svg+xml,image/webp" style="display: none;">
+                            <p>📁 Clique ou arraste uma imagem</p>
+                            <p class="help-text">PNG, JPG, SVG ou WebP - Máx 2MB</p>
+                            <img id="logoPreview" class="logo-preview" style="display: none;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Título Customizado</label>
+                        <input type="text" id="customTitle" placeholder="Ex: Trading Pro - Cliente XYZ">
+                        <p class="help-text">Aparece no título da página e na sidebar</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Domínio e Configurações Gerais -->
+            <div class="customization-section">
+                <h3>🌐 Domínio e Configurações</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Domínio Customizado</label>
+                        <input type="text" id="customDomain" placeholder="cliente.seudominio.com">
+                        <p class="help-text">Domínio personalizado para este cliente</p>
+                    </div>
+                    <div class="form-group">
+                        <label>Nome de Exibição da Empresa</label>
+                        <input type="text" id="companyNameDisplay" placeholder="Nome da Empresa">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configurações de Interface -->
+            <div class="customization-section">
+                <h3>⚙️ Configurações de Interface</h3>
+                <div class="form-group">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="hideBankroll">
+                        <label for="hideBankroll">Ocultar Gestão de Banca 
+                            <span class="info-badge">Remove a seção de gestão de banca do frontend</span>
+                        </label>
+                    </div>
+                    <p class="help-text">Quando ativado, a seção "Gestão de Banca" fica invisível para este cliente</p>
+                </div>
+            </div>
+
+            <!-- Personalização de Nomes de Análises -->
+            <div class="customization-section">
+                <h3>📊 Personalizar Nomes das Análises</h3>
+                <p class="help-text" style="margin-bottom: 1rem;">
+                    Customize como os indicadores técnicos aparecem para o usuário final. 
+                    Deixe em branco para usar o nome padrão.
+                </p>
+                <div class="analysis-labels-editor" id="analysisLabelsEditor">
+                    <div class="analysis-label-item">
+                        <span>RSI:</span>
+                        <input type="text" data-key="rsi" placeholder="Índice de Força Relativa (padrão)">
+                        <button class="btn-reset" onclick="resetLabel('rsi')">↻</button>
+                    </div>
+                    <div class="analysis-label-item">
+                        <span>MACD:</span>
+                        <input type="text" data-key="macd" placeholder="MACD (padrão)">
+                        <button class="btn-reset" onclick="resetLabel('macd')">↻</button>
+                    </div>
+                    <div class="analysis-label-item">
+                        <span>Bollinger Bands:</span>
+                        <input type="text" data-key="bollinger" placeholder="Bandas de Bollinger (padrão)">
+                        <button class="btn-reset" onclick="resetLabel('bollinger')">↻</button>
+                    </div>
+                    <div class="analysis-label-item">
+                        <span>EMA:</span>
+                        <input type="text" data-key="ema" placeholder="Média Móvel Exponencial (padrão)">
+                        <button class="btn-reset" onclick="resetLabel('ema')">↻</button>
+                    </div>
+                    <div class="analysis-label-item">
+                        <span>Fibonacci:</span>
+                        <input type="text" data-key="fibonacci" placeholder="Retração de Fibonacci (padrão)">
+                        <button class="btn-reset" onclick="resetLabel('fibonacci')">↻</button>
+                    </div>
+                    <div class="analysis-label-item">
+                        <span>Volume:</span>
+                        <input type="text" data-key="volume" placeholder="Volume (padrão)">
+                        <button class="btn-reset" onclick="resetLabel('volume')">↻</button>
+                    </div>
+                    <div class="analysis-label-item">
+                        <span>Suporte/Resistência:</span>
+                        <input type="text" data-key="support_resistance" placeholder="Suporte e Resistência (padrão)">
+                        <button class="btn-reset" onclick="resetLabel('support_resistance')">↻</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Esquema de Cores -->
+            <div class="customization-section">
+                <h3>🎨 Esquema de Cores</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Cor Primária</label>
+                        <div class="color-input-wrapper">
+                            <input type="color" id="primaryColor" value="#6366f1">
+                            <input type="text" id="primaryColorHex" value="#6366f1" style="flex: 1;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Cor Secundária</label>
+                        <div class="color-input-wrapper">
+                            <input type="color" id="secondaryColor" value="#8b5cf6">
+                            <input type="text" id="secondaryColorHex" value="#8b5cf6" style="flex: 1;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Cor de Sucesso</label>
+                        <div class="color-input-wrapper">
+                            <input type="color" id="successColor" value="#10b981">
+                            <input type="text" id="successColorHex" value="#10b981" style="flex: 1;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Cor de Perigo</label>
+                        <div class="color-input-wrapper">
+                            <input type="color" id="dangerColor" value="#ef4444">
+                            <input type="text" id="dangerColorHex" value="#ef4444" style="flex: 1;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-bar">
+                <button class="btn btn-danger" onclick="resetToDefaults()">↻ Restaurar Padrões</button>
+                <button class="btn btn-primary" onclick="saveCustomization()">💾 Salvar Personalizações</button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const API_BASE = '/api';
+        let authToken = localStorage.getItem('access_token');
+        let clientId = new URLSearchParams(window.location.search).get('id');
+
+        if (!authToken) {
+            window.location.href = '/super-admin/login.html';
+        }
+
+        if (!clientId) {
+            alert('ID do cliente não fornecido');
+            window.location.href = '/super_admin_panel/clients.html';
+        }
+
+        // Load client data
+        async function loadClientData() {
+            try {
+                const response = await fetch(`${API_BASE}/super-admin/clients/${clientId}`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+
+                if (!response.ok) throw new Error('Erro ao carregar cliente');
+
+                const client = await response.json();
+                document.getElementById('clientNameDisplay').textContent = client.company_name;
+
+                loadCustomization();
+            } catch (error) {
+                console.error('Erro:', error);
+                alert('Erro ao carregar dados do cliente');
+            }
+        }
+
+        // Load customization settings
+        async function loadCustomization() {
+            try {
+                const response = await fetch(`${API_BASE}/super-admin/clients/${clientId}/customization`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+
+                if (!response.ok) throw new Error('Erro ao carregar personalização');
+
+                const data = await response.json();
+
+                // Fill form with existing data
+                document.getElementById('customTitle').value = data.custom_title || '';
+                document.getElementById('customDomain').value = data.custom_domain || '';
+                document.getElementById('companyNameDisplay').value = data.company_name_display || '';
+                document.getElementById('hideBankroll').checked = data.hide_bankroll_management || false;
+
+                // Load colors
+                document.getElementById('primaryColor').value = data.primary_color || '#6366f1';
+                document.getElementById('primaryColorHex').value = data.primary_color || '#6366f1';
+                document.getElementById('secondaryColor').value = data.secondary_color || '#8b5cf6';
+                document.getElementById('secondaryColorHex').value = data.secondary_color || '#8b5cf6';
+                document.getElementById('successColor').value = data.success_color || '#10b981';
+                document.getElementById('successColorHex').value = data.success_color || '#10b981';
+                document.getElementById('dangerColor').value = data.danger_color || '#ef4444';
+                document.getElementById('dangerColorHex').value = data.danger_color || '#ef4444';
+
+                // Load logo
+                if (data.logo_url) {
+                    document.getElementById('logoPreview').src = data.logo_url;
+                    document.getElementById('logoPreview').style.display = 'block';
+                }
+
+                // Load analysis labels
+                const labels = data.analysis_labels || {};
+                Object.keys(labels).forEach(key => {
+                    const input = document.querySelector(`input[data-key="${key}"]`);
+                    if (input) input.value = labels[key];
+                });
+
+            } catch (error) {
+                console.error('Erro:', error);
+            }
+        }
+
+        // Save customization
+        async function saveCustomization() {
+            try {
+                // Collect analysis labels
+                const analysisLabels = {};
+                document.querySelectorAll('.analysis-label-item input[data-key]').forEach(input => {
+                    if (input.value.trim()) {
+                        analysisLabels[input.dataset.key] = input.value.trim();
+                    }
+                });
+
+                const payload = {
+                    custom_title: document.getElementById('customTitle').value,
+                    custom_domain: document.getElementById('customDomain').value,
+                    company_name_display: document.getElementById('companyNameDisplay').value,
+                    hide_bankroll_management: document.getElementById('hideBankroll').checked,
+                    primary_color: document.getElementById('primaryColor').value,
+                    secondary_color: document.getElementById('secondaryColor').value,
+                    success_color: document.getElementById('successColor').value,
+                    danger_color: document.getElementById('dangerColor').value,
+                    analysis_labels: analysisLabels
+                };
+
+                const response = await fetch(`${API_BASE}/super-admin/clients/${clientId}/customization`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) throw new Error('Erro ao salvar');
+
+                alert('✅ Personalização salva com sucesso!');
+                loadCustomization();
+
+            } catch (error) {
+                console.error('Erro:', error);
+                alert('❌ Erro ao salvar personalização: ' + error.message);
+            }
+        }
+
+        // Logo upload
+        const logoUploadArea = document.getElementById('logoUploadArea');
+        const logoInput = document.getElementById('logoInput');
+        const logoPreview = document.getElementById('logoPreview');
+
+        logoUploadArea.addEventListener('click', () => logoInput.click());
+
+        logoInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                await uploadLogo(file);
+            }
+        });
+
+        // Drag and drop
+        logoUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            logoUploadArea.classList.add('dragover');
+        });
+
+        logoUploadArea.addEventListener('dragleave', () => {
+            logoUploadArea.classList.remove('dragover');
+        });
+
+        logoUploadArea.addEventListener('drop', async (e) => {
+            e.preventDefault();
+            logoUploadArea.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file) {
+                await uploadLogo(file);
+            }
+        });
+
+        async function uploadLogo(file) {
+            try {
+                const formData = new FormData();
+                formData.append('logo', file);
+
+                const response = await fetch(`${API_BASE}/super-admin/clients/${clientId}/customization/logo`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: formData
+                });
+
+                if (!response.ok) throw new Error('Erro ao fazer upload');
+
+                const data = await response.json();
+                logoPreview.src = data.logo_url;
+                logoPreview.style.display = 'block';
+                alert('✅ Logo enviada com sucesso!');
+
+            } catch (error) {
+                console.error('Erro:', error);
+                alert('❌ Erro ao fazer upload da logo: ' + error.message);
+            }
+        }
+
+        // Color sync
+        ['primary', 'secondary', 'success', 'danger'].forEach(color => {
+            const colorInput = document.getElementById(`${color}Color`);
+            const hexInput = document.getElementById(`${color}ColorHex`);
+
+            colorInput.addEventListener('input', () => {
+                hexInput.value = colorInput.value;
+            });
+
+            hexInput.addEventListener('input', () => {
+                colorInput.value = hexInput.value;
+            });
+        });
+
+        // Reset label
+        function resetLabel(key) {
+            const input = document.querySelector(`input[data-key="${key}"]`);
+            if (input) input.value = '';
+        }
+
+        // Reset to defaults
+        function resetToDefaults() {
+            if (!confirm('⚠️ Tem certeza que deseja restaurar todas as configurações para os valores padrão?')) return;
+
+            document.getElementById('customTitle').value = '';
+            document.getElementById('customDomain').value = '';
+            document.getElementById('companyNameDisplay').value = '';
+            document.getElementById('hideBankroll').checked = false;
+
+            document.querySelectorAll('.analysis-label-item input[data-key]').forEach(input => {
+                input.value = '';
+            });
+
+            document.getElementById('primaryColor').value = '#6366f1';
+            document.getElementById('primaryColorHex').value = '#6366f1';
+            document.getElementById('secondaryColor').value = '#8b5cf6';
+            document.getElementById('secondaryColorHex').value = '#8b5cf6';
+            document.getElementById('successColor').value = '#10b981';
+            document.getElementById('successColorHex').value = '#10b981';
+            document.getElementById('dangerColor').value = '#ef4444';
+            document.getElementById('dangerColorHex').value = '#ef4444';
+        }
+
+        function logout() {
+            localStorage.removeItem('access_token');
+            localStorage.removeItem('refresh_token');
+            localStorage.removeItem('user_type');
+            window.location.href = '/super-admin/login.html';
+        }
+
+        // Initialize
+        loadClientData();
+    </script>
+</body>
+</html>

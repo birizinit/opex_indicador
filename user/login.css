@@ -1,0 +1,7 @@
+/* Estilos específicos para página de login de usuário final */
+
+/* Input específico para token */
+#token {
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+}

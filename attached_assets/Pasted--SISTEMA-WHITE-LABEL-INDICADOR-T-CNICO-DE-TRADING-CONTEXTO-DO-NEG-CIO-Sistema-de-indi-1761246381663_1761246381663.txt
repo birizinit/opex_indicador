@@ -1,0 +1,359 @@
+# SISTEMA WHITE LABEL - INDICADOR TÉCNICO DE TRADING
+
+## 🎯 CONTEXTO DO NEGÓCIO
+
+Sistema de indicadores técnicos para trading de criptomoedas com modelo White Label.
+
+### Estrutura de Níveis:
+1. **SUPER ADMIN** (Você) - Gerencia todos os clientes White Label
+2. **Cliente Nível 1** (White Label Owner) - Seus clientes que pagam mensalmente
+3. **Cliente Nível 2** (End User) - Usuários finais que acessam via token
+
+### Modelo de Negócio:
+- Você vende o White Label para clientes (Nível 1)
+- Cada cliente personaliza o sistema (cores, logo, ativos, iframe)
+- Cliente Nível 1 vende tokens de acesso para seus usuários (Nível 2)
+- Cliente paga mensalmente por cada token gerado
+- Pagamentos são gerenciados fora da plataforma
+
+---
+
+## 📁 ARQUIVOS EXISTENTES (NÃO ALTERAR ESTRUTURA HTML/CSS/JS)
+
+### Frontend Atual:
+1. **login.html / login.css / login.js**
+   - Sistema de login com 2 abas (Admin e Cliente)
+   - Admin: email + senha
+   - Cliente: token de acesso
+
+2. **index.html / app.css / app.js**
+   - Aplicação principal com sidebar + iframe
+   - Gestão de banca (bankroll, stakes, operações)
+   - Botão "Analisar Gráficos" que gera sinais
+   - Checklist de operações (win/loss)
+   - iframe integrado (URL configurável por cliente)
+
+3. **admin.html / admin.css / admin.js**
+   - Painel administrativo do Cliente Nível 1
+   - 4 seções:
+     - Ativos (gerenciar pares de trading)
+     - Confluências (config mínima de indicadores)
+     - Tema (personalização White Label - cores)
+     - Tokens (gerar tokens de acesso)
+
+4. **technical-indicators.js**
+   - Cálculos de RSI, MACD, EMA, SMA, Bollinger Bands
+   - Fibonacci, Suporte/Resistência
+   - Detecção de padrões candlestick
+
+5. **binance-api.js**
+   - Integração com API pública Binance
+   - Coleta de klines (velas 1h, 1m)
+   - Preço atual e volume 24h
+
+---
+
+## 🗄️ ESTRUTURA DE BANCO DE DADOS
+
+### 1. `super_admin_users`
+Usuários Super Admin (você e equipe)
+```sql
+- id (PK)
+- email (unique)
+- password_hash
+- role (super_admin, support)
+- created_at
+
+
+
+2. white_label_clients
+Seus clientes (Nível 1)
+- id (PK)
+- email (unique)
+- password_hash
+- company_name
+- iframe_url (URL da plataforma do cliente)
+- status (active, suspended, cancelled)
+- created_at
+- last_login
+
+
+3. client_customization
+Configurações visuais de cada cliente
+- id (PK)
+- client_id (FK -> white_label_clients)
+- logo_url
+- company_name_display
+- primary_color
+- secondary_color
+- success_color (cor CALL)
+- danger_color (cor PUT)
+- background_color
+- text_color
+- created_at
+- updated_at
+
+4. client_assets
+Ativos (pares) configurados por cliente
+- id (PK)
+- client_id (FK -> white_label_clients)
+- asset_symbol (BTCUSDT, ETHUSDT, etc)
+- is_active (boolean)
+- added_at
+
+
+5. client_confluence_settings
+Configurações de confluências por cliente
+- id (PK)
+- client_id (FK -> white_label_clients)
+- min_confluences (1-7)
+- indicator_rsi (boolean)
+- indicator_macd (boolean)
+- indicator_bollinger (boolean)
+- indicator_ema (boolean)
+- indicator_stochastic (boolean)
+- indicator_fibonacci (boolean)
+- indicator_support_resistance (boolean)
+- updated_at
+
+
+6. access_tokens
+Tokens gerados pelos clientes Nível 1
+- id (PK)
+- client_id (FK -> white_label_clients)
+- token_value (string único - "tok_abc123...")
+- token_name (descrição do token)
+- created_at
+- expires_at (nullable)
+- is_active (boolean)
+- last_used_at
+- usage_count
+
+
+7. end_user_sessions
+Logs de sessões dos usuários Nível 2
+- id (PK)
+- token_id (FK -> access_tokens)
+- login_at
+- last_activity
+- ip_address
+- user_agent
+
+
+8. activity_logs
+Sistema de logs e analytics
+- id (PK)
+- client_id (FK -> white_label_clients, nullable)
+- token_id (FK -> access_tokens, nullable)
+- action_type (login, logout, signal_generated, config_changed, token_created, etc)
+- description (texto descritivo)
+- metadata (JSON - dados adicionais)
+- ip_address
+- created_at
+🏗️ ARQUITETURA BACKEND (Flask + PostgreSQL)
+Stack Técnico:
+Backend: Flask (Python)
+Banco de Dados: pode ser supabase
+ORM: SQLAlchemy
+Autenticação: Flask-Login + JWT
+Frontend: HTML/CSS/JS existentes (sem mudanças estruturais)
+Estrutura de Pastas:
+/project
+├── /static
+│   ├── admin.css
+│   ├── admin.js
+│   ├── app.css
+│   ├── app.js
+│   ├── login.css
+│   ├── login.js
+│   ├── technical-indicators.js
+│   └── binance-api.js
+├── /templates
+│   ├── login.html
+│   ├── index.html (app principal)
+│   ├── admin.html (painel cliente)
+│   └── super_admin/ (NOVO)
+│       ├── dashboard.html
+│       ├── clients.html
+│       ├── client_detail.html
+│       ├── tokens.html
+│       └── analytics.html
+├── /models
+│   └── models.py (SQLAlchemy models)
+├── /routes
+│   ├── super_admin_routes.py
+│   ├── client_routes.py
+│   ├── auth_routes.py
+│   └── api_routes.py
+├── app.py
+├── config.py
+└── requirements.txt
+
+🎨 PAINEL SUPER ADMIN - FUNCIONALIDADES
+1. Dashboard Principal
+Métricas rápidas (total clientes, tokens ativos, sessões hoje, sinais 24h)
+Gráfico de crescimento (novos clientes, tokens gerados, usuários ativos)
+Alertas (clientes inativos, tokens não utilizados)
+2. Gerenciamento de Clientes
+Listagem com busca/filtro
+CRUD completo (criar, editar, suspender, deletar)
+Visualização detalhada por cliente:
+Informações gerais
+Personalização atual (preview do tema)
+Tokens gerados (lista completa)
+Estatísticas de uso (sessões, sinais, ativos)
+3. Visão Global de Tokens
+Todos os tokens de todos os clientes
+Filtros (ativos, inativos 7d+, nunca usados)
+Exportação de relatórios
+4. Logs & Analytics
+Filtro por período
+Atividade geral (logins, sinais, operações)
+Top clientes por uso
+Ativos mais analisados (gráfico de barras)
+Horários de pico (distribuição 24h)
+Log de eventos recentes em tempo real
+5. Ações Disponíveis
+Criar novo cliente White Label
+Editar dados do cliente (email, senha, empresa, iframe)
+Suspender/Reativar contas
+Deletar cliente (cascata: tokens, logs, configs)
+Exportar relatórios CSV/PDF
+Resetar senha de clientes
+
+🔄 FLUXOS PRINCIPAIS
+Fluxo 1: Super Admin cria cliente
+Acessa painel Super Admin
+Cria novo registro em white_label_clients
+Sistema cria automaticamente:
+Configurações padrão em client_customization
+Configurações padrão em client_confluence_settings
+Ativos padrão (BTCUSDT, ETHUSDT, BNBUSDT) em client_assets
+Envia credenciais por email (opcional)
+Fluxo 2: Cliente Nível 1 personaliza sistema
+Login em admin.html
+Backend valida em white_label_clients
+Cliente acessa 4 abas:
+Ativos: CRUD em client_assets
+Confluências: UPDATE em client_confluence_settings
+Tema: UPDATE em client_customization
+Tokens: CREATE em access_tokens
+Cada ação registrada em activity_logs
+Fluxo 3: Cliente Nível 1 gera token
+Preenche nome do token no admin
+Backend gera string única (tok_xxxxx)
+INSERT em access_tokens
+Log em activity_logs
+Fluxo 4: End User acessa via token
+Login em login.html (aba Cliente)
+Backend valida token em access_tokens
+Busca client_id do token
+Carrega configurações do cliente:
+Tema de client_customization
+Ativos de client_assets
+Regras de client_confluence_settings
+iframe_url de white_label_clients
+Aplica tema dinamicamente (CSS variables)
+Registra sessão em end_user_sessions
+Log em activity_logs
+Fluxo 5: Geração de Sinais
+Usuário clica "Analisar Gráficos"
+Frontend chama API Binance (binance-api.js)
+Aplica indicadores (technical-indicators.js)
+Backend valida confluências de client_confluence_settings
+Retorna sinal (CALL/PUT/NEUTRO)
+Log em activity_logs (signal_generated)
+
+📊 SISTEMA DE LOGS (activity_logs)
+Tipos de Ações Registradas:
+super_admin_login - Super Admin fez login
+client_login - Cliente Nível 1 fez login
+token_login - End User fez login via token
+token_created - Novo token gerado
+token_deleted - Token deletado
+config_changed - Alteração em customization/confluence/assets
+signal_generated - Sinal CALL/PUT gerado
+operation_registered - Operação win/loss registrada
+client_created - Novo cliente criado
+client_suspended - Cliente suspenso
+client_deleted - Cliente deletado
+Metadata (JSON):
+{
+ "signal_type": "CALL",
+ "asset": "BTCUSDT",
+ "confidence": 5,
+ "confluences": ["RSI", "MACD", "Bollinger"],
+ "timestamp": "2025-01-23T15:32:00Z"
+}
+
+🔐 REGRAS DE SEGURANÇA
+Senhas com hash (bcrypt/argon2)
+JWT para autenticação de APIs
+Validação de client_id em todas as rotas protegidas
+Token só funciona se client.status = active
+Logs de IP para auditoria
+Rate limiting em APIs públicas
+CORS configurado apenas para domínios autorizados
+
+🚀 PRIORIDADES DE DESENVOLVIMENTO
+Fase 1: Backend Base
+ Setup Flask +banco
+ Models SQLAlchemy
+ Migrations (Alembic)
+ Rotas de autenticação
+Fase 2: Painel Super Admin
+ Dashboard com métricas
+ CRUD de clientes
+ Visualização detalhada de cliente
+ Sistema de logs
+Fase 3: Integração com Frontend Existente
+ Adaptar login.js para validar no backend
+ Adaptar admin.js para salvar no banco
+ Adaptar app.js para carregar configs do banco
+ Aplicação dinâmica de temas
+Fase 4: Analytics Avançado
+ Gráficos de crescimento
+ Exportação de relatórios
+ Alertas automáticos
+ Dashboard de performance
+
+✅ CRITÉRIOS DE SUCESSO
+Super Admin consegue criar/gerenciar múltiplos clientes
+Cada cliente vê apenas seus próprios dados
+Temas aplicados dinamicamente sem alterar arquivos
+Tokens funcionam com validação em tempo real
+Logs registram todas as ações importantes
+Sistema escala para 100+ clientes e 1000+ tokens
+Frontend mantém a mesma UX/UI atual
+
+📝 OBSERVAÇÕES IMPORTANTES
+NÃO ALTERAR: Estrutura HTML/CSS/JS existente
+PAGAMENTOS: Gerenciados fora da plataforma (não implementar)
+MULTI-TENANCY: Cada cliente é isolado logicamente
+PERFORMANCE: Índices no banco para client_id, token_value
+BACKUP: Sistema de backup automático do banco
+DEPLOY: Preparar para Replit/Heroku/DigitalOcean
+
+🎯 OBJETIVO FINAL
+Sistema completo onde:
+Você (Super Admin) gerencia múltiplos clientes White Label
+Cada cliente personaliza sua própria instância
+End Users acessam via tokens sem saber que é White Label
+Logs e analytics permitem monitorar uso e crescimento
+Sistema escalável e manutenível
+---
+## ✨ ESTÁ PRONTO PARA COMEÇAR?
+Este prompt documenta:
+✅ Estado atual do projeto 
+✅ Estrutura de banco completa 
+✅ Arquitetura backend 
+✅ Funcionalidades do Super Admin 
+✅ Todos os fluxos do sistema 
+✅ Prioridades de desenvolvimento 
+
+
+
+QUERO O  SUPABASE COMOM TOTALMENTE
+
+
+

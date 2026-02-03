@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indicador Pro - Cliente</title>
+    <link rel="stylesheet" href="../shared/login-styles.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo">
+                <img src="https://lovely-heliotrope-90c026.netlify.app/logo-vision.png" alt="Logo">
+            </div>
+            <h1>Painel do Cliente</h1>
+            <p class="subtitle">Acesso para gestão de tokens</p>
+            
+            <form id="clientLoginForm" class="login-form">
+                <div class="input-group">
+                    <label for="client-email">Email</label>
+                    <input type="email" id="client-email" placeholder="cliente@exemplo.com" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="client-password">Senha</label>
+                    <input type="password" id="client-password" placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="btn-login">Entrar como Cliente</button>
+                <p class="form-note">Acesso ao painel de gestão de tokens</p>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Added API client script -->
+    <script src="../api-client.js"></script>
+    <script src="../shared/login-customization.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>

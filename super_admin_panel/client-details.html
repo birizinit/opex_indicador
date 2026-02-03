@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin - Detalhes do Cliente</title>
+    <link rel="stylesheet" href="/super_admin_panel/admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>🎯 White Label Admin</h2>
+            </div>
+            <nav>
+                <a href="/super_admin_panel/dashboard.html">📊 Dashboard</a>
+                <a href="/super_admin_panel/clients.html">👥 Clientes</a>
+                <a href="/super_admin_panel/tokens.html">🔑 Tokens</a>
+                <a href="/super_admin_panel/analytics.html">📈 Analytics</a>
+                <a href="#" onclick="logout()">🚪 Sair</a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header>
+                <div>
+                    <button onclick="history.back()" style="background: none; border: none; color: #6366f1; cursor: pointer; font-size: 1.5rem;">← Voltar</button>
+                    <h1 id="clientName">Carregando...</h1>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-primary" onclick="editClient()">✏️ Editar</button>
+                    <button class="btn btn-primary" onclick="customizeClient()">🎨 Personalizar</button>
+                    <button class="btn btn-danger" onclick="toggleClientStatus()">🔄 Toggle Status</button>
+                </div>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🔑</div>
+                    <div class="stat-info">
+                        <h3 id="tokenCount">-</h3>
+                        <p>Tokens Criados</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <h3 id="signalCount">-</h3>
+                        <p>Sinais Gerados</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3 id="sessionCount">-</h3>
+                        <p>Sessões Ativas</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-info">
+                        <h3 id="memberSince">-</h3>
+                        <p>Membro Desde</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-section">
+                <div class="chart-card">
+                    <h3>Informações do Cliente</h3>
+                    <table class="info-table">
+                        <tr>
+                            <td><strong>Email:</strong></td>
+                            <td id="clientEmail">-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Empresa:</strong></td>
+                            <td id="clientCompany">-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Status:</strong></td>
+                            <td><span id="clientStatus" class="status-badge">-</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Assinatura:</strong></td>
+                            <td><span id="subscriptionStatus" class="status-badge">-</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Máx. Tokens:</strong></td>
+                            <td id="maxTokens">-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>URL Iframe:</strong></td>
+                            <td id="iframeUrl">-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Último Login:</strong></td>
+                            <td id="lastLogin">-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Criado em:</strong></td>
+                            <td id="createdAt">-</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Personalização Visual</h3>
+                    <div id="customizationPreview" style="padding: 1.5rem;">
+                        <p style="margin-bottom: 1rem;"><strong>Esquema de Cores:</strong></p>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                            <div class="color-preview">
+                                <div id="primaryColor" class="color-box"></div>
+                                <span>Primary</span>
+                            </div>
+                            <div class="color-preview">
+                                <div id="secondaryColor" class="color-box"></div>
+                                <span>Secondary</span>
+                            </div>
+                            <div class="color-preview">
+                                <div id="successColor" class="color-box"></div>
+                                <span>Success</span>
+                            </div>
+                            <div class="color-preview">
+                                <div id="dangerColor" class="color-box"></div>
+                                <span>Danger</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3>Tokens do Cliente</h3>
+                <table id="clientTokensTable">
+                    <thead>
+                        <tr>
+                            <th>Token</th>
+                            <th>Nome</th>
+                            <th>Status</th>
+                            <th>Dispositivos</th>
+                            <th>Último Uso</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="chart-card">
+                <h3>Atividade Recente</h3>
+                <div id="clientActivity"></div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const API_BASE = '/api';
+        let authToken = localStorage.getItem('access_token');
+        let clientId = new URLSearchParams(window.location.search).get('id');
+        let currentClient = null;
+
+        if (!authToken) {
+            window.location.href = '/super-admin/login';
+        }
+
+        if (!clientId) {
+            alert('ID do cliente não fornecido');
+            window.location.href = '/super_admin_panel/clients.html';
+        }
+
+        async function loadClientDetails() {
+            try {
+                const response = await fetch(`${API_BASE}/super-admin/clients/${clientId}`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+
+                if (!response.ok) throw new Error('Erro ao carregar detalhes');
+
+                const data = await response.json();
+                currentClient = data.client;
+
+                // Atualizar informações básicas
+                document.getElementById('clientName').textContent = data.client.company_name;
+                document.getElementById('clientEmail').textContent = data.client.email;
+                document.getElementById('clientCompany').textContent = data.client.company_name;
+                document.getElementById('maxTokens').textContent = data.client.max_tokens;
+                document.getElementById('iframeUrl').textContent = data.client.iframe_url || 'Não configurado';
+                
+                // Status badges
+                const statusBadge = document.getElementById('clientStatus');
+                statusBadge.textContent = data.client.status;
+                statusBadge.className = `status-badge ${data.client.status}`;
+
+                const subBadge = document.getElementById('subscriptionStatus');
+                subBadge.textContent = data.client.subscription_status;
+                subBadge.className = `status-badge ${data.client.subscription_status}`;
+
+                // Datas
+                document.getElementById('lastLogin').textContent = data.client.last_login_at 
+                    ? new Date(data.client.last_login_at).toLocaleString() 
+                    : 'Nunca';
+                document.getElementById('createdAt').textContent = new Date(data.client.created_at).toLocaleDateString();
+                document.getElementById('memberSince').textContent = new Date(data.client.created_at).toLocaleDateString();
+
+                // Stats
+                document.getElementById('tokenCount').textContent = data.client.current_token_count;
+
+                // Carregar personalização
+                loadCustomization();
+
+                // Carregar tokens
+                loadClientTokens();
+
+            } catch (error) {
+                console.error('Erro:', error);
+                if (error.message.includes('401')) {
+                    logout();
+                }
+            }
+        }
+
+        async function loadCustomization() {
+            try {
+                const response = await fetch(`${API_BASE}/super-admin/clients/${clientId}`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+
+                const data = await response.json();
+                
+                if (data.customization) {
+                    const c = data.customization;
+                    document.getElementById('primaryColor').style.backgroundColor = c.primary_color;
+                    document.getElementById('secondaryColor').style.backgroundColor = c.secondary_color;
+                    document.getElementById('successColor').style.backgroundColor = c.success_color;
+                    document.getElementById('dangerColor').style.backgroundColor = c.danger_color;
+                }
+
+            } catch (error) {
+                console.error('Erro ao carregar personalização:', error);
+            }
+        }
+
+        async function loadClientTokens() {
+            try {
+                const response = await fetch(`${API_BASE}/super-admin/tokens`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+
+                const data = await response.json();
+                const clientTokens = data.tokens.filter(t => t.client_id === clientId);
+
+                const tbody = document.querySelector('#clientTokensTable tbody');
+                tbody.innerHTML = '';
+
+                clientTokens.forEach(token => {
+                    const row = document.createElement('tr');
+                    const statusClass = token.is_active ? 'active' : 'suspended';
+                    const statusText = token.is_active ? 'Ativo' : 'Inativo';
+
+                    row.innerHTML = `
+                        <td><code>${token.token.substring(0, 20)}...</code></td>
+                        <td>${token.token_name || '-'}</td>
+                        <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                        <td>${token.current_device_count} / ${token.device_limit}</td>
+                        <td>${token.last_used_at ? new Date(token.last_used_at).toLocaleString() : 'Nunca'}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+
+                // Update stats
+                document.getElementById('sessionCount').textContent = clientTokens.filter(t => t.is_active).length;
+
+            } catch (error) {
+                console.error('Erro ao carregar tokens:', error);
+            }
+        }
+
+        function editClient() {
+            alert('Funcionalidade de edição será implementada em breve');
+        }
+
+        function customizeClient() {
+            window.location.href = `/super_admin_panel/client-customization.html?id=${clientId}`;
+        }
+
+        async function toggleClientStatus() {
+            if (!confirm('Deseja realmente alterar o status deste cliente?')) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/super-admin/clients/${clientId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        is_active: !currentClient.is_active
+                    })
+                });
+
+                if (response.ok) {
+                    alert('Status atualizado com sucesso!');
+                    loadClientDetails();
+                } else {
+                    throw new Error('Erro ao atualizar status');
+                }
+
+            } catch (error) {
+                alert('Erro: ' + error.message);
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('access_token');
+            localStorage.removeItem('refresh_token');
+            localStorage.removeItem('user_type');
+            window.location.href = '/super-admin/login';
+        }
+
+        loadClientDetails();
+    </script>
+
+    <style>
+        .info-table {
+            width: 100%;
+        }
+
+        .info-table td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #334155;
+        }
+
+        .info-table td:first-child {
+            width: 30%;
+        }
+
+        .color-preview {
+            text-align: center;
+        }
+
+        .color-box {
+            width: 100%;
+            height: 60px;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            border: 1px solid #334155;
+        }
+
+        code {
+            background: #334155;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+        }
+    </style>
+</body>
+</html>

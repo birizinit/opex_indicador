@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indicador Pro - Usuário</title>
+    <link rel="stylesheet" href="../shared/login-styles.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo">
+                <img src="https://lovely-heliotrope-90c026.netlify.app/logo-vision.png" alt="Logo">
+            </div>
+            <h1>Indicador Pro</h1>
+            <p class="subtitle">Acesso com Token</p>
+            
+            <form id="endUserLoginForm" class="login-form">
+                <div class="input-group">
+                    <label for="token">Token de Acesso</label>
+                    <input type="text" id="token" placeholder="tok_xxxxxxxxxxxxxxxxx" required>
+                </div>
+                
+                <button type="submit" class="btn-login">Entrar com Token</button>
+                <p class="form-note">Token fornecido pelo seu cliente</p>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Added API client script -->
+    <script src="../api-client.js"></script>
+    <script src="../shared/login-customization.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>

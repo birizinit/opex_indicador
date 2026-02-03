@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - Indicador Pro</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                    <span>Admin Panel</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-section="general">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 1v6m0 6v6m5.2-13.2l-4.2 4.2m0 6l4.2 4.2M23 12h-6m-6 0H1m18.2 5.2l-4.2-4.2m0-6l4.2-4.2"></path>
+                    </svg>
+                    Configurações Gerais
+                </button>
+                
+                <button class="nav-item" data-section="branding">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    Logo e Identidade
+                </button>
+                
+                <button class="nav-item" data-section="assets">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                    Ativos
+                </button>
+                
+                <button class="nav-item" data-section="analyses">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                    Análises Técnicas
+                </button>
+                
+                <button class="nav-item" data-section="confluences">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+                    Confluências
+                </button>
+                
+                <button class="nav-item" data-section="theme">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                    </svg>
+                    Cores e Tema
+                </button>
+                
+                <button class="nav-item" data-section="button-style">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="9" y1="9" x2="15" y2="9"></line>
+                        <line x1="9" y1="15" x2="15" y2="15"></line>
+                    </svg>
+                    Botão de Análise
+                </button>
+                
+                <button class="nav-item" data-section="tokens">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Tokens de Acesso
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn-back" onclick="window.location.href='index.html'">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    Voltar ao App
+                </button>
+                <button class="btn-logout" id="logoutBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Sair
+                </button>
+            </div>
+        </aside>
+        
+        <main class="admin-content">
+            <!-- Seção de Configurações Gerais -->
+            <section id="general" class="content-section active">
+                <h2>⚙️ Configurações Gerais</h2>
+                <p class="section-description">Configure informações básicas da sua aplicação que serão exibidas para os usuários finais</p>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Informações da Aplicação</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="appTitle">Nome da Aplicação</label>
+                            <input 
+                                type="text" 
+                                id="appTitle" 
+                                class="input-field" 
+                                placeholder="Ex: Indicador Pro, TradePro Max, etc."
+                                maxlength="100">
+                            <p class="help-text">Este nome aparecerá nas telas de login, título da página e cabeçalhos</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="appSubtitle">Subtítulo/Descrição</label>
+                            <input 
+                                type="text" 
+                                id="appSubtitle" 
+                                class="input-field" 
+                                placeholder="Ex: Análise Técnica Profissional"
+                                maxlength="150">
+                            <p class="help-text">Texto secundário que aparece abaixo do nome principal</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="companyName">Nome da Empresa</label>
+                            <input 
+                                type="text" 
+                                id="companyName" 
+                                class="input-field" 
+                                placeholder="Ex: Sua Empresa Ltda"
+                                maxlength="100">
+                            <p class="help-text">Nome da sua empresa (opcional)</p>
+                        </div>
+                        
+                        <button id="saveGeneralSettings" class="btn-primary">💾 Salvar Configurações Gerais</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Textos Personalizados</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="buttonGenerate">Texto do Botão Principal</label>
+                            <input 
+                                type="text" 
+                                id="buttonGenerate" 
+                                class="input-field" 
+                                placeholder="Ex: Analisar Gráficos, Gerar Sinais, etc."
+                                maxlength="50">
+                            <p class="help-text">Texto do botão principal de análise</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="disclaimerText">Aviso/Disclaimer</label>
+                            <textarea 
+                                id="disclaimerText" 
+                                class="input-field" 
+                                rows="3"
+                                placeholder="Ex: Esta análise é baseada em dados técnicos e não garante lucro. Opere com responsabilidade."
+                                maxlength="500"></textarea>
+                            <p class="help-text">Texto de aviso exibido nos sinais (opcional)</p>
+                        </div>
+                        
+                        <button id="saveButtonTexts" class="btn-primary">💾 Salvar Textos</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Links Personalizados</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="supportLink">Link de Suporte</label>
+                            <input 
+                                type="url" 
+                                id="supportLink" 
+                                class="input-field" 
+                                placeholder="https://seusite.com/suporte">
+                            <p class="help-text">Link para página de suporte (opcional)</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="communityLink">Link da Comunidade/Grupo</label>
+                            <input 
+                                type="url" 
+                                id="communityLink" 
+                                class="input-field" 
+                                placeholder="https://t.me/seugrup ou WhatsApp">
+                            <p class="help-text">Link para grupo do Telegram, WhatsApp, Discord, etc. (opcional)</p>
+                        </div>
+                        
+                        <button id="saveCustomLinks" class="btn-primary">💾 Salvar Links</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Visibilidade de Seções</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="showStats" checked>
+                                <span>Mostrar Estatísticas Rápidas</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="showMarkets" checked>
+                                <span>Mostrar Mercado em Tempo Real</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="showBankroll" checked>
+                                <span>Mostrar Gestão de Banca</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="showGlossary" checked>
+                                <span>Mostrar Glossário de Indicadores</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="showFaq" checked>
+                                <span>Mostrar FAQ (Perguntas Frequentes)</span>
+                            </label>
+                        </div>
+                        
+                        <button id="saveVisibility" class="btn-primary">💾 Salvar Visibilidade</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Seção de Logo e Identidade Visual -->
+            <section id="branding" class="content-section">
+                <h2>🎨 Logo e Identidade Visual</h2>
+                <p class="section-description">Personalize o logo da sua aplicação que será exibido em todas as telas</p>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Logo Principal</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="logo-upload-section">
+                            <div class="logo-preview" id="logoPreview">
+                                <img id="currentLogo" src="https://lovely-heliotrope-90c026.netlify.app/logo-vision.png" alt="Logo Atual">
+                                <p class="preview-label">Logo Atual</p>
+                            </div>
+                            
+                            <div class="upload-controls">
+                                <input 
+                                    type="file" 
+                                    id="logoFile" 
+                                    accept="image/png,image/jpeg,image/jpg,image/svg+xml,image/webp"
+                                    style="display: none;">
+                                <button id="uploadLogoBtn" class="btn-primary">
+                                    📤 Escolher Logo
+                                </button>
+                                <button id="removeLogoBtn" class="btn-secondary" style="display: none;">
+                                    🗑️ Remover Logo
+                                </button>
+                                
+                                <div class="upload-info">
+                                    <p><strong>Formatos aceitos:</strong> PNG, JPG, SVG, WEBP</p>
+                                    <p><strong>Tamanho recomendado:</strong> 400x120px (ou proporção similar)</p>
+                                    <p><strong>Tamanho máximo:</strong> 2MB</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="logoUrl">Ou usar URL de imagem externa</label>
+                            <div class="input-row">
+                                <input 
+                                    type="url" 
+                                    id="logoUrl" 
+                                    class="input-field" 
+                                    placeholder="https://seusite.com/logo.png">
+                                <button id="loadLogoFromUrl" class="btn-secondary">Carregar</button>
+                            </div>
+                            <p class="help-text">Cole a URL de uma imagem hospedada externamente</p>
+                        </div>
+                        
+                        <button id="saveLogo" class="btn-primary">💾 Salvar Logo</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Favicon</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="favicon-section">
+                            <div class="favicon-preview" id="faviconPreview">
+                                <img id="currentFavicon" src="" alt="Favicon">
+                                <p class="preview-label">Favicon Atual</p>
+                            </div>
+                            
+                            <div class="upload-controls">
+                                <input 
+                                    type="file" 
+                                    id="faviconFile" 
+                                    accept="image/png,image/x-icon,image/svg+xml"
+                                    style="display: none;">
+                                <button id="uploadFaviconBtn" class="btn-primary">
+                                    📤 Escolher Favicon
+                                </button>
+                                
+                                <div class="upload-info">
+                                    <p><strong>Formatos:</strong> PNG, ICO, SVG</p>
+                                    <p><strong>Tamanho recomendado:</strong> 32x32px ou 64x64px</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button id="saveFavicon" class="btn-primary">💾 Salvar Favicon</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Seção de Ativos -->
+            <section id="assets" class="content-section">
+                <h2>Configuração de Ativos</h2>
+                <p class="section-description">Selecione os ativos do TradingView que deseja analisar</p>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Adicionar Ativo</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-row">
+                            <input type="text" id="newAsset" placeholder="Ex: BTCUSDT" class="input-field">
+                            <button id="addAssetBtn" class="btn-primary">Adicionar</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Ativos Ativos</h3>
+                        <span class="badge" id="assetCount">0</span>
+                    </div>
+                    <div class="card-body">
+                        <div id="assetsList" class="assets-list"></div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Seção de Análises Técnicas -->
+            <section id="analyses" class="content-section">
+                <h2>📊 Análises Técnicas</h2>
+                <p class="section-description">Personalize os nomes dos indicadores técnicos que serão exibidos nas análises</p>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Renomear Indicadores</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="info-box" style="margin-bottom: 20px;">
+                            <strong>ℹ️ Importante:</strong> A análise técnica continuará funcionando normalmente. 
+                            Você está apenas alterando o <strong>nome de exibição</strong> dos indicadores para seus usuários.
+                        </p>
+                        
+                        <div class="analyses-grid">
+                            <div class="analysis-item">
+                                <div class="analysis-icon">📈</div>
+                                <div class="analysis-details">
+                                    <label for="labelRsi">RSI (Relative Strength Index)</label>
+                                    <input 
+                                        type="text" 
+                                        id="labelRsi" 
+                                        class="input-field" 
+                                        placeholder="Ex: Índice de Força Relativa"
+                                        maxlength="80"
+                                        data-key="rsi">
+                                    <p class="help-text">Nome original: RSI</p>
+                                </div>
+                            </div>
+                            
+                            <div class="analysis-item">
+                                <div class="analysis-icon">📊</div>
+                                <div class="analysis-details">
+                                    <label for="labelMacd">MACD</label>
+                                    <input 
+                                        type="text" 
+                                        id="labelMacd" 
+                                        class="input-field" 
+                                        placeholder="Ex: Convergência de Médias"
+                                        maxlength="80"
+                                        data-key="macd">
+                                    <p class="help-text">Nome original: MACD (Moving Average Convergence Divergence)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="analysis-item">
+                                <div class="analysis-icon">〰️</div>
+                                <div class="analysis-details">
+                                    <label for="labelBollinger">Bandas de Bollinger</label>
+                                    <input 
+                                        type="text" 
+                                        id="labelBollinger" 
+                                        class="input-field" 
+                                        placeholder="Ex: Bandas BB, Bollinger Bands"
+                                        maxlength="80"
+                                        data-key="bollinger">
+                                    <p class="help-text">Nome original: Bollinger Bands</p>
+                                </div>
+                            </div>
+                            
+                            <div class="analysis-item">
+                                <div class="analysis-icon">📉</div>
+                                <div class="analysis-details">
+                                    <label for="labelEma">EMA (Média Móvel Exponencial)</label>
+                                    <input 
+                                        type="text" 
+                                        id="labelEma" 
+                                        class="input-field" 
+                                        placeholder="Ex: Média Exponencial, MME"
+                                        maxlength="80"
+                                        data-key="ema">
+                                    <p class="help-text">Nome original: Exponential Moving Average</p>
+                                </div>
+                            </div>
+                            
+                            <div class="analysis-item">
+                                <div class="analysis-icon">🔢</div>
+                                <div class="analysis-details">
+                                    <label for="labelFibonacci">Retração de Fibonacci</label>
+                                    <input 
+                                        type="text" 
+                                        id="labelFibonacci" 
+                                        class="input-field" 
+                                        placeholder="Ex: Níveis de Fibonacci, Fibo"
+                                        maxlength="80"
+                                        data-key="fibonacci">
+                                    <p class="help-text">Nome original: Fibonacci Retracement</p>
+                                </div>
+                            </div>
+                            
+                            <div class="analysis-item">
+                                <div class="analysis-icon">📦</div>
+                                <div class="analysis-details">
+                                    <label for="labelVolume">Volume</label>
+                                    <input 
+                                        type="text" 
+                                        id="labelVolume" 
+                                        class="input-field" 
+                                        placeholder="Ex: Volume de Negociação, Vol"
+                                        maxlength="80"
+                                        data-key="volume">
+                                    <p class="help-text">Nome original: Volume</p>
+                                </div>
+                            </div>
+                            
+                            <div class="analysis-item">
+                                <div class="analysis-icon">🎯</div>
+                                <div class="analysis-details">
+                                    <label for="labelSupportResistance">Suporte e Resistência</label>
+                                    <input 
+                                        type="text" 
+                                        id="labelSupportResistance" 
+                                        class="input-field" 
+                                        placeholder="Ex: Níveis S/R, Suportes/Resistências"
+                                        maxlength="80"
+                                        data-key="support_resistance">
+                                    <p class="help-text">Nome original: Support & Resistance</p>
+                                </div>
+                            </div>
+                            
+                            <div class="analysis-item">
+                                <div class="analysis-icon">🌊</div>
+                                <div class="analysis-details">
+                                    <label for="labelStochastic">Estocástico</label>
+                                    <input 
+                                        type="text" 
+                                        id="labelStochastic" 
+                                        class="input-field" 
+                                        placeholder="Ex: Oscilador Estocástico, Stoch"
+                                        maxlength="80"
+                                        data-key="stochastic">
+                                    <p class="help-text">Nome original: Stochastic Oscillator</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons" style="margin-top: 30px;">
+                            <button id="saveAnalysisLabels" class="btn-primary">💾 Salvar Nomes Personalizados</button>
+                            <button id="resetAnalysisLabels" class="btn-secondary">🔄 Restaurar Nomes Padrão</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Preview das Análises</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="preview-analyses">
+                            <p><strong>Como ficará na interface do usuário:</strong></p>
+                            <div id="analysisPreviewList" class="analysis-preview-list">
+                                <!-- Será preenchido dinamicamente -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Seção de Confluências -->
+            <section id="confluences" class="content-section">
+                <h2>Configuração de Confluências</h2>
+                <p class="section-description">Defina quantas confluências são necessárias para gerar uma análise</p>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <div class="confluence-setting">
+                            <label>Número Mínimo de Confluências</label>
+                            <div class="slider-container">
+                                <input type="range" id="confluenceSlider" min="3" max="7" value="3" class="slider">
+                                <div class="slider-value" id="confluenceValue">3</div>
+                            </div>
+                            <p class="help-text">
+                                ⚠️ <strong>IMPORTANTE:</strong> Mínimo recomendado é <strong>3 confluências</strong> para manter assertividade aceitável (75%+).
+                                <br>Quanto maior o número, mais confiável será a análise, porém sinais serão mais raros.
+                            </p>
+                        </div>
+                        
+                        <!-- Tabela de Impacto de Assertividade -->
+                        <div class="assertiveness-impact">
+                            <h4>📊 Impacto na Assertividade</h4>
+                            <div class="impact-table">
+                                <div class="impact-row impact-header">
+                                    <div class="impact-col">Confluências</div>
+                                    <div class="impact-col">Assertividade Esperada</div>
+                                    <div class="impact-col">Acertos em 10 Operações</div>
+                                    <div class="impact-col">Recomendação</div>
+                                </div>
+                                <div class="impact-row impact-danger">
+                                    <div class="impact-col"><strong>1-2</strong></div>
+                                    <div class="impact-col">❌ 40-60%</div>
+                                    <div class="impact-col">4-6 acertos</div>
+                                    <div class="impact-col">🚫 NÃO RECOMENDADO - Prejuízo</div>
+                                </div>
+                                <div class="impact-row impact-warning">
+                                    <div class="impact-col"><strong>3</strong></div>
+                                    <div class="impact-col">⚠️ 70-75%</div>
+                                    <div class="impact-col">7-8 acertos</div>
+                                    <div class="impact-col">✓ MÍNIMO ACEITÁVEL</div>
+                                </div>
+                                <div class="impact-row impact-good">
+                                    <div class="impact-col"><strong>4</strong></div>
+                                    <div class="impact-col">✅ 78-82%</div>
+                                    <div class="impact-col">8 acertos</div>
+                                    <div class="impact-col">✓ BOM - Equilibrado</div>
+                                </div>
+                                <div class="impact-row impact-excellent">
+                                    <div class="impact-col"><strong>5</strong></div>
+                                    <div class="impact-col">✅ 85-88%</div>
+                                    <div class="impact-col">8-9 acertos</div>
+                                    <div class="impact-col">⭐ ÓTIMO - Alta confiança</div>
+                                </div>
+                                <div class="impact-row impact-excellent">
+                                    <div class="impact-col"><strong>6-7</strong></div>
+                                    <div class="impact-col">✅ 90%+</div>
+                                    <div class="impact-col">9+ acertos</div>
+                                    <div class="impact-col">🏆 EXCELENTE - Sinais raros</div>
+                                </div>
+                            </div>
+                            <p class="impact-note">
+                                <strong>💡 Dica:</strong> Use <strong>3-4 confluências</strong> para equilibrar frequência de sinais e assertividade. 
+                                Com 3 você terá mais sinais (70-75% acertos), com 4+ terá menos sinais mas mais confiáveis (78%+).
+                            </p>
+                        </div>
+                        
+                        <div class="confluence-indicators">
+                            <h4>Indicadores Disponíveis</h4>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked data-indicator="rsi">
+                                    <span>RSI (Relative Strength Index)</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked data-indicator="macd">
+                                    <span>MACD (Moving Average Convergence Divergence)</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked data-indicator="bb">
+                                    <span>Bandas de Bollinger</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked data-indicator="ema">
+                                    <span>EMA (Exponential Moving Average)</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked data-indicator="stoch">
+                                    <span>Estocástico</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button id="saveConfluences" class="btn-primary">Salvar Configurações</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Seção de Tema -->
+            <section id="theme" class="content-section">
+                <h2>Personalização de Tema</h2>
+                <p class="section-description">Configure as cores da aplicação (White Label)</p>
+                
+                <!-- Paletas Predefinidas -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Temas Predefinidos</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="preset-themes">
+                            <button class="preset-theme" data-theme="default">
+                                <div class="preset-colors">
+                                    <span style="background: #3b82f6;"></span>
+                                    <span style="background: #2563eb;"></span>
+                                    <span style="background: #10b981;"></span>
+                                    <span style="background: #ef4444;"></span>
+                                </div>
+                                <span>Padrão (Azul)</span>
+                            </button>
+                            <button class="preset-theme" data-theme="purple">
+                                <div class="preset-colors">
+                                    <span style="background: #8b5cf6;"></span>
+                                    <span style="background: #7c3aed;"></span>
+                                    <span style="background: #10b981;"></span>
+                                    <span style="background: #ef4444;"></span>
+                                </div>
+                                <span>Roxo</span>
+                            </button>
+                            <button class="preset-theme" data-theme="green">
+                                <div class="preset-colors">
+                                    <span style="background: #10b981;"></span>
+                                    <span style="background: #059669;"></span>
+                                    <span style="background: #22c55e;"></span>
+                                    <span style="background: #ef4444;"></span>
+                                </div>
+                                <span>Verde</span>
+                            </button>
+                            <button class="preset-theme" data-theme="orange">
+                                <div class="preset-colors">
+                                    <span style="background: #f97316;"></span>
+                                    <span style="background: #ea580c;"></span>
+                                    <span style="background: #10b981;"></span>
+                                    <span style="background: #ef4444;"></span>
+                                </div>
+                                <span>Laranja</span>
+                            </button>
+                            <button class="preset-theme" data-theme="red">
+                                <div class="preset-colors">
+                                    <span style="background: #dc2626;"></span>
+                                    <span style="background: #b91c1c;"></span>
+                                    <span style="background: #10b981;"></span>
+                                    <span style="background: #f87171;"></span>
+                                </div>
+                                <span>Vermelho</span>
+                            </button>
+                            <button class="preset-theme" data-theme="cyan">
+                                <div class="preset-colors">
+                                    <span style="background: #06b6d4;"></span>
+                                    <span style="background: #0891b2;"></span>
+                                    <span style="background: #10b981;"></span>
+                                    <span style="background: #ef4444;"></span>
+                                </div>
+                                <span>Ciano</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Personalização Manual</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="color-grid">
+                            <div class="color-input-group">
+                                <label>Cor Primária</label>
+                                <div class="color-picker">
+                                    <input type="color" id="primaryColor" value="#3b82f6">
+                                    <input type="text" id="primaryColorText" value="#3b82f6" class="color-text">
+                                </div>
+                                <div class="contrast-info" id="primaryContrast"></div>
+                            </div>
+                            
+                            <div class="color-input-group">
+                                <label>Cor Secundária</label>
+                                <div class="color-picker">
+                                    <input type="color" id="secondaryColor" value="#2563eb">
+                                    <input type="text" id="secondaryColorText" value="#2563eb" class="color-text">
+                                </div>
+                                <div class="contrast-info" id="secondaryContrast"></div>
+                            </div>
+                            
+                            <div class="color-input-group">
+                                <label>Cor de Sucesso (CALL)</label>
+                                <div class="color-picker">
+                                    <input type="color" id="successColor" value="#10b981">
+                                    <input type="text" id="successColorText" value="#10b981" class="color-text">
+                                </div>
+                                <div class="contrast-info" id="successContrast"></div>
+                            </div>
+                            
+                            <div class="color-input-group">
+                                <label>Cor de Perigo (PUT)</label>
+                                <div class="color-picker">
+                                    <input type="color" id="dangerColor" value="#ef4444">
+                                    <input type="text" id="dangerColorText" value="#ef4444" class="color-text">
+                                </div>
+                                <div class="contrast-info" id="dangerContrast"></div>
+                            </div>
+                            
+                            <div class="color-input-group">
+                                <label>Cor de Destaque (Accent)</label>
+                                <div class="color-picker">
+                                    <input type="color" id="accentColor" value="#3b82f6">
+                                    <input type="text" id="accentColorText" value="#3b82f6" class="color-text">
+                                </div>
+                                <div class="contrast-info" id="accentContrast"></div>
+                            </div>
+                            
+                            <div class="color-input-group">
+                                <label>Cor de Fundo Principal</label>
+                                <div class="color-picker">
+                                    <input type="color" id="bgColor" value="#0f172a">
+                                    <input type="text" id="bgColorText" value="#0f172a" class="color-text">
+                                </div>
+                            </div>
+                            
+                            <div class="color-input-group">
+                                <label>Cor de Fundo Secundário</label>
+                                <div class="color-picker">
+                                    <input type="color" id="sidebarColor" value="#1e293b">
+                                    <input type="text" id="sidebarColorText" value="#1e293b" class="color-text">
+                                </div>
+                            </div>
+                            
+                            <div class="color-input-group">
+                                <label>Cor de Texto</label>
+                                <div class="color-picker">
+                                    <input type="color" id="textColor" value="#f1f5f9">
+                                    <input type="text" id="textColorText" value="#f1f5f9" class="color-text">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="theme-actions">
+                            <button id="saveTheme" class="btn-primary">Salvar Tema</button>
+                            <button id="resetTheme" class="btn-secondary">Resetar Padrão</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Preview Melhorado -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Preview do Tema</h3>
+                        <div class="preview-toggle">
+                            <button class="preview-toggle-btn active" data-mode="desktop">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                                </svg>
+                                Desktop
+                            </button>
+                            <button class="preview-toggle-btn" data-mode="mobile">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                                </svg>
+                                Mobile
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="theme-preview-container" id="previewContainer">
+                            <div class="theme-preview desktop-preview active" id="themePreview">
+                                <div class="preview-sidebar">
+                                    <div class="preview-logo">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                                        </svg>
+                                        <span>Minha Plataforma</span>
+                                    </div>
+                                    <div class="preview-nav">
+                                        <div class="preview-nav-item active">Dashboard</div>
+                                        <div class="preview-nav-item">Sinais</div>
+                                        <div class="preview-nav-item">Configurações</div>
+                                    </div>
+                                </div>
+                                <div class="preview-content">
+                                    <div class="preview-header">
+                                        <h4>Dashboard de Sinais</h4>
+                                    </div>
+                                    <div class="preview-cards">
+                                        <div class="preview-signal-card call">
+                                            <div class="signal-header">
+                                                <span class="signal-badge">CALL</span>
+                                                <span class="signal-asset">EURUSD</span>
+                                            </div>
+                                            <div class="signal-body">
+                                                <div class="signal-confidence">Confiança: 85%</div>
+                                                <div class="signal-time">M5 - 3 min</div>
+                                            </div>
+                                            <button class="signal-button call-btn">Operar CALL</button>
+                                        </div>
+                                        <div class="preview-signal-card put">
+                                            <div class="signal-header">
+                                                <span class="signal-badge">PUT</span>
+                                                <span class="signal-asset">GBPUSD</span>
+                                            </div>
+                                            <div class="signal-body">
+                                                <div class="signal-confidence">Confiança: 78%</div>
+                                                <div class="signal-time">M5 - 5 min</div>
+                                            </div>
+                                            <button class="signal-button put-btn">Operar PUT</button>
+                                        </div>
+                                    </div>
+                                    <div class="preview-info-card">
+                                        <h5>Estatísticas Hoje</h5>
+                                        <div class="preview-stats">
+                                            <div class="stat-item">
+                                                <span class="stat-label">Sinais Enviados</span>
+                                                <span class="stat-value">12</span>
+                                            </div>
+                                            <div class="stat-item">
+                                                <span class="stat-label">Taxa de Acerto</span>
+                                                <span class="stat-value">82%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Seção de Customização do Botão de Análise -->
+            <section id="button-style" class="content-section">
+                <h2>🎨 Customização do Botão de Análise</h2>
+                <p class="section-description">Personalize as cores, gradientes e efeitos do botão principal de análise de gráficos</p>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Aparência do Botão</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="color-grid">
+                            <div class="color-input-group">
+                                <label>Cor de Fundo Inicial</label>
+                                <div class="color-picker">
+                                    <input type="color" id="buttonBgStart" value="#3b82f6">
+                                    <input type="text" id="buttonBgStartText" value="#3b82f6" class="color-text">
+                                </div>
+                                <p class="help-text">Primeira cor do gradiente</p>
+                            </div>
+                            
+                            <div class="color-input-group">
+                                <label>Cor de Fundo Final</label>
+                                <div class="color-picker">
+                                    <input type="color" id="buttonBgEnd" value="#2563eb">
+                                    <input type="text" id="buttonBgEndText" value="#2563eb" class="color-text">
+                                </div>
+                                <p class="help-text">Segunda cor do gradiente</p>
+                            </div>
+                            
+                            <div class="color-input-group">
+                                <label>Cor do Texto</label>
+                                <div class="color-picker">
+                                    <input type="color" id="buttonTextColor" value="#000000">
+                                    <input type="text" id="buttonTextColorText" value="#000000" class="color-text">
+                                </div>
+                                <p class="help-text">Cor do texto do botão</p>
+                            </div>
+                            
+                            <div class="color-input-group">
+                                <label>Cor da Sombra</label>
+                                <div class="color-picker">
+                                    <input type="color" id="buttonShadowColor" value="#3b82f6">
+                                    <input type="text" id="buttonShadowColorText" value="#3b82f6" class="color-text">
+                                </div>
+                                <p class="help-text">Cor do efeito de sombra/brilho</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Efeito Hover (ao passar o mouse)</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="color-grid">
+                            <div class="color-input-group">
+                                <label>Cor Hover Inicial</label>
+                                <div class="color-picker">
+                                    <input type="color" id="buttonHoverStart" value="#2563eb">
+                                    <input type="text" id="buttonHoverStartText" value="#2563eb" class="color-text">
+                                </div>
+                                <p class="help-text">Primeira cor ao passar o mouse</p>
+                            </div>
+                            
+                            <div class="color-input-group">
+                                <label>Cor Hover Final</label>
+                                <div class="color-picker">
+                                    <input type="color" id="buttonHoverEnd" value="#3b82f6">
+                                    <input type="text" id="buttonHoverEndText" value="#3b82f6" class="color-text">
+                                </div>
+                                <p class="help-text">Segunda cor ao passar o mouse</p>
+                            </div>
+                            
+                            <div class="color-input-group">
+                                <label>Intensidade da Sombra Hover</label>
+                                <div class="slider-container">
+                                    <input type="range" id="buttonHoverShadow" min="0" max="100" value="50" class="slider">
+                                    <div class="slider-value" id="buttonHoverShadowValue">50%</div>
+                                </div>
+                                <p class="help-text">Quão forte é o brilho ao passar o mouse</p>
+                            </div>
+                            
+                            <div class="color-input-group">
+                                <label>Ângulo do Gradiente</label>
+                                <div class="slider-container">
+                                    <input type="range" id="buttonGradientAngle" min="0" max="360" value="135" class="slider">
+                                    <div class="slider-value" id="buttonGradientAngleValue">135°</div>
+                                </div>
+                                <p class="help-text">Direção do gradiente (0-360 graus)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Dimensões e Bordas</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="color-grid">
+                            <div class="color-input-group">
+                                <label>Raio da Borda</label>
+                                <div class="slider-container">
+                                    <input type="range" id="buttonBorderRadius" min="0" max="50" value="12" class="slider">
+                                    <div class="slider-value" id="buttonBorderRadiusValue">12px</div>
+                                </div>
+                                <p class="help-text">Quanto os cantos são arredondados</p>
+                            </div>
+                            
+                            <div class="color-input-group">
+                                <label>Altura do Botão</label>
+                                <div class="slider-container">
+                                    <input type="range" id="buttonHeight" min="36" max="72" value="48" class="slider">
+                                    <div class="slider-value" id="buttonHeightValue">48px</div>
+                                </div>
+                                <p class="help-text">Altura do botão em pixels</p>
+                            </div>
+                            
+                            <div class="color-input-group">
+                                <label>Tamanho da Fonte</label>
+                                <div class="slider-container">
+                                    <input type="range" id="buttonFontSize" min="10" max="24" value="14" class="slider">
+                                    <div class="slider-value" id="buttonFontSizeValue">14px</div>
+                                </div>
+                                <p class="help-text">Tamanho do texto do botão</p>
+                            </div>
+                            
+                            <div class="color-input-group">
+                                <label>Peso da Fonte</label>
+                                <select id="buttonFontWeight" class="input-field">
+                                    <option value="400">Normal (400)</option>
+                                    <option value="500">Médio (500)</option>
+                                    <option value="600">Semi-negrito (600)</option>
+                                    <option value="700" selected>Negrito (700)</option>
+                                    <option value="800">Extra-negrito (800)</option>
+                                    <option value="900">Ultra-negrito (900)</option>
+                                </select>
+                                <p class="help-text">Espessura do texto</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Preview do Botão</h3>
+                        <button id="resetButtonStyle" class="btn-secondary" style="margin-left: auto;">
+                            🔄 Restaurar Padrão
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="button-preview-container">
+                            <div class="button-preview-bg">
+                                <button id="buttonPreview" class="button-preview">
+                                    <span id="buttonPreviewIcon">📊</span>
+                                    <span id="buttonPreviewText">Analisar Gráficos</span>
+                                </button>
+                                <p class="preview-label">Passe o mouse para ver o efeito hover</p>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons" style="margin-top: 30px;">
+                            <button id="saveButtonStyle" class="btn-primary">💾 Salvar Estilo do Botão</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Estilos Predefinidos</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="preset-themes">
+                            <button class="preset-theme" data-button-preset="default">
+                                <div class="preset-colors">
+                                    <span style="background: linear-gradient(135deg, #3b82f6, #2563eb);"></span>
+                                </div>
+                                <span>Azul (Padrão)</span>
+                            </button>
+                            <button class="preset-theme" data-button-preset="blue">
+                                <div class="preset-colors">
+                                    <span style="background: linear-gradient(135deg, #3b82f6, #2563eb);"></span>
+                                </div>
+                                <span>Azul</span>
+                            </button>
+                            <button class="preset-theme" data-button-preset="green">
+                                <div class="preset-colors">
+                                    <span style="background: linear-gradient(135deg, #10b981, #059669);"></span>
+                                </div>
+                                <span>Verde</span>
+                            </button>
+                            <button class="preset-theme" data-button-preset="purple">
+                                <div class="preset-colors">
+                                    <span style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);"></span>
+                                </div>
+                                <span>Roxo</span>
+                            </button>
+                            <button class="preset-theme" data-button-preset="red">
+                                <div class="preset-colors">
+                                    <span style="background: linear-gradient(135deg, #ef4444, #dc2626);"></span>
+                                </div>
+                                <span>Vermelho</span>
+                            </button>
+                            <button class="preset-theme" data-button-preset="orange">
+                                <div class="preset-colors">
+                                    <span style="background: linear-gradient(135deg, #f97316, #ea580c);"></span>
+                                </div>
+                                <span>Laranja</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Seção de Tokens -->
+            <section id="tokens" class="content-section">
+                <h2>Gerenciamento de Tokens</h2>
+                <p class="section-description">Gere tokens de acesso para controlar quem pode usar a plataforma</p>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Gerar Novo Token</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-row">
+                            <input type="text" id="tokenName" placeholder="Nome do token (ex: Cliente Premium)" class="input-field">
+                            <button id="generateTokenBtn" class="btn-primary">Gerar Token</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Tokens Gerados</h3>
+                        <span class="badge" id="tokenCount">0</span>
+                    </div>
+                    <div class="card-body">
+                        <div id="tokensList" class="tokens-list"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="api-client.js"></script>
+    <script src="theme-manager.js"></script>
+    <script src="admin-assets-autocomplete.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
