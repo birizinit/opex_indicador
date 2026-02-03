@@ -339,7 +339,7 @@ def get_customization():
         client_id = claims.get('client_id')
         
         supabase = get_supabase()
-        default_logo_url = os.environ.get('DEFAULT_LOGO_URL') or 'https://lovely-heliotrope-90c026.netlify.app/logo-vision.png'
+        default_logo_url = os.environ.get('DEFAULT_LOGO_URL') or 'https://lovely-heliotrope-90c026.netlify.app/logo-opex.png'
         
         # Buscar customização
         custom_result = supabase.table('client_customization')\

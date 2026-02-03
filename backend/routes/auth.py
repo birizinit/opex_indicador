@@ -26,7 +26,7 @@ def init_super_admin():
             return jsonify({'message': 'Super Admin already exists', 'exists': True}), 200
         
         # Create Super Admin
-        email = 'admin@whitelabel.com'
+        email = 'admin@opex.com'
         password = 'Admin@123'
         password_hash = hash_password(password)
         
@@ -67,7 +67,7 @@ def reset_super_admin_password():
     
     try:
         # Get Super Admin
-        response = supabase.table('super_admin_users').select('*').eq('email', 'admin@whitelabel.com').execute()
+        response = supabase.table('super_admin_users').select('*').eq('email', 'admin@opex.com').execute()
         
         if not response.data:
             return jsonify({'error': 'Super Admin not found. Use /setup/init-super-admin first'}), 404
@@ -78,12 +78,12 @@ def reset_super_admin_password():
         
         result = supabase.table('super_admin_users').update({
             'password_hash': password_hash
-        }).eq('email', 'admin@whitelabel.com').execute()
+        }).eq('email', 'admin@opex.com').execute()
         
         if result.data:
             return jsonify({
                 'message': 'Password reset successfully!',
-                'email': 'admin@whitelabel.com',
+                'email': 'admin@opex.com',
                 'password': password
             }), 200
         else:

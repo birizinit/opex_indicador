@@ -4,7 +4,7 @@
 class ClientCustomization {
   constructor() {
     this.customization = null;
-    this.DEFAULT_LOGO_URL = 'https://lovely-heliotrope-90c026.netlify.app/logo-vision.png';
+    this.DEFAULT_LOGO_URL = 'https://lovely-heliotrope-90c026.netlify.app/logo-opex.png';
     this.defaultLabels = {
       rsi: 'RSI (Índice de Força Relativa)',
       macd: 'MACD',

@@ -1128,7 +1128,7 @@ document.getElementById("removeLogoBtn").addEventListener("click", async () => {
     const data = { logo_url: null, logo_path: null }
     await window.apiClient.updateClientCustomization(data)
     
-    document.getElementById("currentLogo").src = "https://lovely-heliotrope-90c026.netlify.app/logo-vision.png"
+    document.getElementById("currentLogo").src = "https://lovely-heliotrope-90c026.netlify.app/logo-opex.png"
     document.getElementById("removeLogoBtn").style.display = "none"
     document.getElementById("logoUrl").value = ""
     
