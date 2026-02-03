@@ -37,7 +37,7 @@ def init_database():
         print("Criando Super Admin...")
         
         admin_data = {
-            'email': 'admin@whitelabel.com',
+            'email': 'admin@opex.com',
             'password_hash': hash_password('Admin@123'),
             'role': 'super_admin',
             'full_name': 'Sistema Administrator',
@@ -49,7 +49,7 @@ def init_database():
         
         if result.data:
             print("Super Admin criado com sucesso!")
-            print("Email: admin@whitelabel.com")
+            print("Email: admin@opex.com")
             print("Senha: Admin@123")
             print("IMPORTANTE: Altere a senha apos o primeiro login!")
             return True
@@ -94,7 +94,7 @@ if __name__ == '__main__':
     if init_database():
         print("Banco de dados inicializado com sucesso!")
         print("Agora voce pode fazer login com:")
-        print("Email: admin@whitelabel.com")
+        print("Email: admin@opex.com")
         print("Senha: Admin@123")
     else:
         print("Falha na inicializacao do banco de dados")

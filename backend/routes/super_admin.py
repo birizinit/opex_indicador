@@ -11,7 +11,7 @@ import json
 
 super_admin_bp = Blueprint('super_admin', __name__)
 
-DEFAULT_LOGO_URL = os.environ.get('DEFAULT_LOGO_URL') or 'https://lovely-heliotrope-90c026.netlify.app/logo-vision.png'
+DEFAULT_LOGO_URL = os.environ.get('DEFAULT_LOGO_URL') or 'https://lovely-heliotrope-90c026.netlify.app/logo-opex.png'
 
 def super_admin_required(fn):
     """Decorator to require super admin role"""

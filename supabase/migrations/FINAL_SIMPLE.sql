@@ -196,7 +196,7 @@ CREATE INDEX idx_metrics_client_id ON client_usage_metrics(client_id);
 -- Super Admin (senha: Admin@123)
 INSERT INTO super_admin_users (email, password_hash, role, full_name) 
 VALUES (
-    'admin@whitelabel.com',
+    'admin@opex.com',
     '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5oc2IpQ2fD.D6',
     'super_admin',
     'Sistema Administrator'
